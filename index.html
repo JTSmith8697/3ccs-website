@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3CCS | AV control systems</title>
+<meta name="description" content="3C Control Systems, LLC programs and commissions AV control systems and offers a prebuilt, licensed Crestron program. Serving the United States.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--bg2:#111112;--panel:#18181a;--line:#2a2a2d;--ink:#f4f4f5;--mute:#a8a8ae;--red:#e3101b;--red2:#ff3b44}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Saira,system-ui,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.note b{color:var(--red2);font-weight:600}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(7,7,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px}
+header img{height:40px;width:auto}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;padding:10px 12px;border-radius:6px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink)}
+nav a.cta{background:var(--red);color:#fff;font-weight:600}
+nav a.cta:hover{background:var(--red2)}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 30%,#2a0507 0%,#0d0303 45%,var(--bg) 75%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero .logo{width:min(380px,80%);margin-bottom:28px}
+.hero p.lede{font-size:18px;color:#d6d6da;margin-top:20px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:1px solid var(--red);background:var(--red);color:#fff;font-size:16px;font-family:inherit;cursor:pointer}
+.btn:hover{background:var(--red2);border-color:var(--red2)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#3d3d42}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.hero svg{width:100%;height:auto}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;color:var(--mute);font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);transform:skewX(-20deg);margin-right:10px;vertical-align:middle}
+
+/* services */
+.svc{background:var(--bg2)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
+.head p{color:var(--mute);max-width:36em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg2);padding:28px;display:flex;flex-direction:column;gap:12px}
+.card svg{width:44px;height:44px;color:var(--red)}
+.card p{color:var(--mute)}
+.card ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.card li{font-size:13px;border:1px solid #333338;border-radius:4px;padding:2px 8px;color:#cfcfd4}
+
+
+/* license */
+.lic{background:radial-gradient(90% 80% at 15% 20%,#24060a 0%,var(--bg) 70%);border-top:1px solid var(--line)}
+.lic .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 64px;align-items:center}
+@media(max-width:860px){.lic .wrap{grid-template-columns:minmax(0,1fr)}}
+.lic .lede{color:#d0d0d5;margin-top:16px;max-width:36em}
+.lic ul.feat{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.lic ul.feat li{padding-left:26px;position:relative;color:#d6d6da}
+.lic ul.feat li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:6px;background:var(--red);transform:skewX(-20deg)}
+.lic ul.feat b{color:var(--ink)}
+.fan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+.fan .core{background:var(--red);color:#fff;border-radius:6px;padding:16px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.fan .core b{font-style:italic;font-weight:800;font-size:20px}
+.fan .core span{font-size:14px;color:#ffe3e4}
+.fan .cfg{font-size:14px;color:var(--mute);text-align:center}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.rooms div{background:#0b0b0c;border:1px solid #2f2f34;border-radius:6px;padding:12px 14px}
+.rooms b{display:block;font-weight:600}
+.rooms span{font-size:13px;color:var(--mute)}
+.form-mock{background:#0b0b0c;border:1px solid #2f2f34;border-radius:8px;overflow:hidden}
+.mtabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #2f2f34}
+.mtabs span{padding:10px 14px;font-size:13px;color:var(--mute)}
+.mtabs span.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.mrows{display:grid;gap:8px;padding:14px}
+.mrows div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.mrows span{color:var(--mute)}
+.mrows b{font-weight:500;background:#151517;border:1px solid #2f2f34;border-radius:4px;padding:5px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msave{margin:0 14px 14px;background:var(--red);color:#fff;font-weight:600;font-size:14px;border-radius:4px;padding:8px 12px;width:max-content}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats div{background:#0b0b0c;border:1px solid #2f2f34;border-radius:6px;padding:12px 14px}
+.stats b{display:block;font-style:italic;font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--red2);line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+@media(max-width:520px){.pick{grid-template-columns:minmax(0,1fr)}}
+.pick div{border-top:3px solid var(--red);background:#0b0b0c;padding:12px 14px;border-radius:0 0 6px 6px}
+.pick div+div{border-top-color:#6b6b73}
+.pick b{display:block;font-style:italic;font-weight:800}
+.pick span{font-size:14px;color:var(--mute)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding:22px 20px 22px 0}
+.step .bar{height:6px;background:var(--red);transform:skewX(-20deg);margin-bottom:20px}
+.step:nth-child(2) .bar{opacity:.85}.step:nth-child(3) .bar{opacity:.7}.step:nth-child(4) .bar{opacity:.55}.step:nth-child(5) .bar{opacity:.4}
+.step h3{margin-bottom:8px}
+.step p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.step{padding:14px 0 14px 22px;border-left:4px solid var(--red)}.step .bar{display:none}}
+
+/* industries */
+.ind{background:var(--red);color:#fff}
+.ind .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:center}
+@media(max-width:860px){.ind .wrap{grid-template-columns:minmax(0,1fr)}}
+.ind p{color:#ffe3e4;margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{background:#0a0a0a;color:#fff;padding:12px 18px;border-radius:4px;font-weight:600;font-size:16px}
+.ind .note{color:#ffd0d2}
+.ind .note b{color:#fff}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px 64px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about p{color:#d0d0d5;margin-top:16px;max-width:38em}
+.vals{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
+.vals div{background:var(--bg);padding:20px 22px}
+.vals b{display:block;font-style:italic;font-size:22px;color:var(--red2);font-weight:800}
+.vals span{color:var(--mute);font-size:15px}
+
+/* contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px 64px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact dl{margin:28px 0 0;display:grid;gap:18px}
+.contact dt{color:var(--mute);font-size:14px}
+.contact dd{margin:0;font-size:19px;font-weight:600}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);padding:clamp(20px,3vw,32px);border-radius:8px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,textarea,select{font:16px Saira,system-ui,sans-serif;color:var(--ink);background:#0b0b0c;border:1px solid #35353a;border-radius:6px;padding:12px;min-height:46px;width:100%}
+textarea{min-height:120px;resize:vertical}
+#sent{grid-column:1/-1;color:#fff;background:#2a0b0d;border:1px solid var(--red);border-radius:6px;padding:12px 14px;display:none}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer img{height:34px;width:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="3CCS home"><img src="logo.webp" alt="3CCS"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#license">Crestron license</a>
+      <a href="#process">Process</a>
+      <a href="#industries">Industries</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="logo.webp" alt="3CCS, 3C Control Systems">
+      <h1>AV control that just works when the meeting starts.</h1>
+      <p class="lede">3C Control Systems, LLC programs and commissions audio-visual control systems, from a single huddle room to a full campus. One tap on the touch panel and the display, cameras, mics and audio are ready.</p>
+      <div class="btns">
+        <a class="btn" href="#contact">Start a project</a>
+        <a class="btn ghost" href="#services">See what we do</a>
+      </div>
+      <div class="facts"><span>Crestron, Extron and Q-SYS programming</span><span>Prebuilt Crestron program license</span><span>On-site commissioning</span></div>
+    </div>
+
+    <svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a conference room: wall display, equipment rack with control processor, DSP and matrix switcher, and a touch panel on the table controlling the room">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1b1e"/><stop offset="1" stop-color="#121214"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1d22"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>
+        <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c31"/><stop offset="1" stop-color="#19191c"/></linearGradient>
+        <linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15181c"/><stop offset="1" stop-color="#0a0b0d"/></linearGradient>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3101b" stop-opacity=".45"/><stop offset="1" stop-color="#e3101b" stop-opacity="0"/></linearGradient>
+      </defs>
+      <!-- wall -->
+      <rect x="150" y="20" width="480" height="330" rx="6" fill="url(#wall)"/>
+      <!-- display -->
+      <rect x="190" y="48" width="410" height="236" rx="6" fill="#0a0a0b" stroke="#3a3a40" stroke-width="3"/>
+      <rect x="200" y="58" width="390" height="216" rx="2" fill="url(#scr)"/>
+      <text x="222" y="92" fill="#f4f4f5" font-family="Saira,sans-serif" font-size="18" font-weight="700" font-style="italic">Q3 review</text>
+      <rect x="222" y="104" width="120" height="5" rx="2" fill="#4a4a52"/>
+      <g fill="#e3101b"><rect x="230" y="200" width="30" height="54"/><rect x="272" y="176" width="30" height="78"/><rect x="314" y="188" width="30" height="66"/><rect x="356" y="150" width="30" height="104"/></g>
+      <path d="M222 254h176" stroke="#4a4a52" stroke-width="2"/>
+      <!-- video call tiles -->
+      <g><rect x="420" y="78" width="150" height="84" rx="4" fill="#23262b"/><circle cx="495" cy="110" r="14" fill="#4a4a52"/><path d="M469 152a26 22 0 0 1 52 0z" fill="#4a4a52"/>
+      <rect x="420" y="170" width="72" height="84" rx="4" fill="#23262b"/><circle cx="456" cy="200" r="10" fill="#4a4a52"/><path d="M438 240a18 16 0 0 1 36 0z" fill="#4a4a52"/>
+      <rect x="498" y="170" width="72" height="84" rx="4" fill="#23262b" stroke="#ff3b44" stroke-width="2"/><circle cx="534" cy="200" r="10" fill="#6b6b73"/><path d="M516 240a18 16 0 0 1 36 0z" fill="#6b6b73"/></g>
+      <!-- camera above display -->
+      <rect x="370" y="28" width="50" height="16" rx="5" fill="#2a2a2e"/><circle cx="395" cy="36" r="5" fill="#0a0a0b" stroke="#ff3b44" stroke-width="2"/>
+      <!-- soundbar -->
+      <rect x="250" y="292" width="290" height="16" rx="7" fill="#26262a"/>
+      <g fill="#3a3a40"><circle cx="270" cy="300" r="2"/><circle cx="280" cy="300" r="2"/><circle cx="510" cy="300" r="2"/><circle cx="520" cy="300" r="2"/></g>
+
+      <!-- rack shadow -->
+      <ellipse cx="88" cy="504" rx="80" ry="10" fill="#000" opacity=".7"/>
+      <!-- equipment rack -->
+      <rect x="14" y="100" width="148" height="400" rx="6" fill="#222226"/>
+      <rect x="14" y="100" width="5" height="400" rx="2" fill="#3c3c42"/>
+      <rect x="26" y="114" width="124" height="372" fill="#0e0e10"/>
+      <g fill="#55555b"><rect x="26" y="114" width="5" height="372"/><rect x="145" y="114" width="5" height="372"/></g>
+      <!-- control processor -->
+      <rect x="31" y="122" width="114" height="34" rx="2" fill="#2e2e33"/>
+      <rect x="31" y="122" width="114" height="5" fill="#e3101b"/>
+      <rect x="40" y="134" width="40" height="14" rx="1" fill="#0a0a0b"/><text x="60" y="145" fill="#ff3b44" font-family="Saira,sans-serif" font-size="9" font-weight="700" text-anchor="middle">ONLINE</text>
+      <g fill="#25d366"><circle cx="96" cy="141" r="2.5"/><circle cx="105" cy="141" r="2.5"/></g><circle cx="114" cy="141" r="2.5" fill="#ffb02e"/>
+      <!-- DSP with meters -->
+      <rect x="31" y="162" width="114" height="34" rx="2" fill="#2e2e33"/>
+      <g fill="#25d366"><rect x="40" y="184" width="6" height="6"/><rect x="50" y="180" width="6" height="10"/><rect x="60" y="176" width="6" height="14"/><rect x="70" y="182" width="6" height="8"/></g>
+      <g fill="#ff3b44"><rect x="60" y="170" width="6" height="4"/></g>
+      <g fill="#bdbdc2"><circle cx="100" cy="179" r="5"/><circle cx="116" cy="179" r="5"/><circle cx="132" cy="179" r="5"/></g>
+      <!-- matrix switcher -->
+      <rect x="31" y="202" width="114" height="52" rx="2" fill="#2e2e33"/>
+      <g><circle cx="40" cy="210" r="2.5" fill="#ff3b44"/><circle cx="49" cy="210" r="2.5" fill="#3a3a40"/><circle cx="58" cy="210" r="2.5" fill="#3a3a40"/><circle cx="67" cy="210" r="2.5" fill="#3a3a40"/><circle cx="76" cy="210" r="2.5" fill="#3a3a40"/><circle cx="85" cy="210" r="2.5" fill="#3a3a40"/><circle cx="94" cy="210" r="2.5" fill="#3a3a40"/><circle cx="103" cy="210" r="2.5" fill="#ff3b44"/><circle cx="112" cy="210" r="2.5" fill="#3a3a40"/><circle cx="121" cy="210" r="2.5" fill="#3a3a40"/><circle cx="130" cy="210" r="2.5" fill="#3a3a40"/><circle cx="139" cy="210" r="2.5" fill="#3a3a40"/><circle cx="40" cy="219" r="2.5" fill="#3a3a40"/><circle cx="49" cy="219" r="2.5" fill="#3a3a40"/><circle cx="58" cy="219" r="2.5" fill="#3a3a40"/><circle cx="67" cy="219" r="2.5" fill="#3a3a40"/><circle cx="76" cy="219" r="2.5" fill="#ff3b44"/><circle cx="85" cy="219" r="2.5" fill="#3a3a40"/><circle cx="94" cy="219" r="2.5" fill="#3a3a40"/><circle cx="103" cy="219" r="2.5" fill="#3a3a40"/><circle cx="112" cy="219" r="2.5" fill="#3a3a40"/><circle cx="121" cy="219" r="2.5" fill="#3a3a40"/><circle cx="130" cy="219" r="2.5" fill="#3a3a40"/><circle cx="139" cy="219" r="2.5" fill="#ff3b44"/><circle cx="40" cy="228" r="2.5" fill="#3a3a40"/><circle cx="49" cy="228" r="2.5" fill="#ff3b44"/><circle cx="58" cy="228" r="2.5" fill="#3a3a40"/><circle cx="67" cy="228" r="2.5" fill="#3a3a40"/><circle cx="76" cy="228" r="2.5" fill="#3a3a40"/><circle cx="85" cy="228" r="2.5" fill="#3a3a40"/><circle cx="94" cy="228" r="2.5" fill="#3a3a40"/><circle cx="103" cy="228" r="2.5" fill="#3a3a40"/><circle cx="112" cy="228" r="2.5" fill="#ff3b44"/><circle cx="121" cy="228" r="2.5" fill="#3a3a40"/><circle cx="130" cy="228" r="2.5" fill="#3a3a40"/><circle cx="139" cy="228" r="2.5" fill="#3a3a40"/><circle cx="40" cy="237" r="2.5" fill="#3a3a40"/><circle cx="49" cy="237" r="2.5" fill="#3a3a40"/><circle cx="58" cy="237" r="2.5" fill="#3a3a40"/><circle cx="67" cy="237" r="2.5" fill="#3a3a40"/><circle cx="76" cy="237" r="2.5" fill="#3a3a40"/><circle cx="85" cy="237" r="2.5" fill="#ff3b44"/><circle cx="94" cy="237" r="2.5" fill="#3a3a40"/><circle cx="103" cy="237" r="2.5" fill="#3a3a40"/><circle cx="112" cy="237" r="2.5" fill="#3a3a40"/><circle cx="121" cy="237" r="2.5" fill="#3a3a40"/><circle cx="130" cy="237" r="2.5" fill="#3a3a40"/><circle cx="139" cy="237" r="2.5" fill="#3a3a40"/><circle cx="40" cy="246" r="2.5" fill="#3a3a40"/><circle cx="49" cy="246" r="2.5" fill="#3a3a40"/><circle cx="58" cy="246" r="2.5" fill="#ff3b44"/><circle cx="67" cy="246" r="2.5" fill="#3a3a40"/><circle cx="76" cy="246" r="2.5" fill="#3a3a40"/><circle cx="85" cy="246" r="2.5" fill="#3a3a40"/><circle cx="94" cy="246" r="2.5" fill="#3a3a40"/><circle cx="103" cy="246" r="2.5" fill="#3a3a40"/><circle cx="112" cy="246" r="2.5" fill="#3a3a40"/><circle cx="121" cy="246" r="2.5" fill="#ff3b44"/><circle cx="130" cy="246" r="2.5" fill="#3a3a40"/><circle cx="139" cy="246" r="2.5" fill="#3a3a40"/></g>
+      <!-- amplifier -->
+      <rect x="31" y="260" width="114" height="52" rx="2" fill="#26262a"/>
+      <g stroke="#3a3a40" stroke-width="3"><path d="M40 272h96M40 282h96M40 292h96M40 302h96"/></g>
+      <circle cx="132" cy="268" r="3" fill="#25d366"/>
+      <!-- network switch -->
+      <rect x="31" y="318" width="114" height="22" rx="2" fill="#2e2e33"/>
+      <g fill="#0a0a0b"><rect x="38" y="324" width="9" height="9"/><rect x="50" y="324" width="9" height="9"/><rect x="62" y="324" width="9" height="9"/><rect x="74" y="324" width="9" height="9"/><rect x="86" y="324" width="9" height="9"/><rect x="98" y="324" width="9" height="9"/><rect x="110" y="324" width="9" height="9"/><rect x="122" y="324" width="9" height="9"/></g>
+      <g fill="none" stroke-width="2.5" stroke-linecap="round"><path d="M42 333v20" stroke="#3b82f6"/><path d="M54 333v26" stroke="#e3101b"/><path d="M66 333v18" stroke="#3b82f6"/><path d="M90 333v24" stroke="#f4f4f5"/><path d="M114 333v20" stroke="#e3101b"/></g>
+      <!-- blank / vent panels -->
+      <rect x="31" y="370" width="114" height="22" rx="2" fill="#1d1d20"/>
+      <rect x="31" y="398" width="114" height="80" rx="2" fill="#1d1d20"/>
+      <g stroke="#2a2a2e" stroke-width="3"><path d="M40 410h96M40 422h96M40 434h96M40 446h96M40 458h96"/></g>
+
+      <!-- table -->
+      <path d="M120 400 L620 380 L640 520 L100 520 Z" fill="url(#tbl)"/>
+      <path d="M120 400 L620 380" stroke="#45454b" stroke-width="2"/>
+      <!-- touch panel shadow -->
+      <path d="M270 498 L520 490 L548 512 L250 516Z" fill="#000" opacity=".55"/>
+      <!-- touch panel -->
+      <path d="M262 352 L528 344 L550 500 L244 508 Z" fill="#2a2a2e"/>
+      <path d="M262 352 L528 344 L531 352 L264 360Z" fill="#45454b"/>
+      <path d="M272 366 L520 358 L538 488 L256 496 Z" fill="url(#tp)"/>
+      <!-- panel UI -->
+      <text x="284" y="386" fill="#f4f4f5" font-family="Saira,sans-serif" font-size="13" font-weight="700">Conference room A</text>
+      <circle cx="508" cy="378" r="5" fill="#25d366"/>
+      <g font-family="Saira,sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+        <path d="M282 398 L350 396 L352 436 L280 438Z" fill="#e3101b"/><text x="316" y="421" fill="#fff">Laptop</text>
+        <path d="M360 396 L428 394 L432 434 L362 436Z" fill="#23262b"/><text x="396" y="419" fill="#d6d6da">Video call</text>
+        <path d="M438 394 L506 392 L512 432 L442 434Z" fill="#23262b"/><text x="475" y="417" fill="#d6d6da">Wireless</text>
+      </g>
+      <text x="284" y="460" fill="#a8a8ae" font-family="Saira,sans-serif" font-size="10">Volume</text>
+      <path d="M326 456 L520 450" stroke="#33363c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M326 456 L452 452" stroke="#ff3b44" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="452" cy="452" r="8" fill="#f4f4f5"/>
+      <path d="M432 470 L524 467 L527 484 L434 487Z" fill="#33363c"/><text x="480" y="481" fill="#d6d6da" font-family="Saira,sans-serif" font-size="10" text-anchor="middle">Room off</text>
+      <!-- swoosh echo -->
+      <path d="M170 335 C 300 330, 450 320, 625 290" fill="none" stroke="#e3101b" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    </svg>
+  </div>
+</section>
+
+<section class="svc band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we do</h2>
+      <p>Programming for integrators who need extra hands, or the full control job for end users. We work from your drawings or start from scratch.</p>
+    </div>
+    <div class="grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="lic band" id="license">
+  <div class="wrap">
+    <div>
+      <h2>Prebuilt Crestron program, licensed and ready to scale</h2>
+      <p class="lede">Not every room needs code written from scratch. Our licensed Crestron program is already built and tested. Each room is set up from a web page on the processor, not by recompiling, so a new space goes live faster and every room behaves the same way.</p>
+      <ul class="feat">
+        <li><b>Set up in a browser.</b> Room name, location, help number, sources, destinations, devices and DSP are entered on a settings page hosted by the processor. Changes take effect on save.</li>
+        <li><b>Video switching up to 8 by 8.</b> Name and size the source and display lists to fit the room, from a single display to eight.</li>
+        <li><b>Q-SYS audio control.</b> Connects to the Q-SYS Core with up to 50 named volume and mute controls, and reconnects on its own if the core reboots.</li>
+        <li><b>Touch panel layouts included.</b> Ready-made screens for TSW-770 and TSW-1070 panels with source selection, display control, volume, help number and an auto-shutdown countdown.</li>
+        <li><b>Built-in device health.</b> Watches up to 10 networked devices and shows their status lights right on the touch panel.</li>
+        <li><b>Easy to troubleshoot.</b> A browser debug page on the processor shows the live log and panel signals, with no laptop software needed.</li>
+        <li><b>Current platform.</b> Written in C# (SIMPL# Pro) on .NET 8 for Crestron's latest processors.</li>
+      </ul>
+      <div class="btns"><a class="btn" href="#contact">Ask about licensing</a></div>
+    </div>
+    <div class="fan" aria-label="One licensed program configured per room from a browser settings page">
+      <div class="core"><b>3CCS Crestron program</b><span>One licensed codebase</span></div>
+      <div class="cfg">configured per room in a browser</div>
+      <div class="form-mock">
+        <div class="mtabs"><span class="on">General</span><span>Video control</span><span>Audio control</span></div>
+        <div class="mrows" id="mrows"></div>
+        <div class="msave">Save changes</div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="pick">
+        <div><b>Prebuilt license</b><span>Standard rooms, fast rollouts, consistent user experience.</span></div>
+        <div><b>Custom program</b><span>Unique spaces, special gear or workflows built to order.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a project runs</h2>
+      <p>One point of contact from the first site survey to the last punch-list item.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="ind band" id="industries">
+  <div class="wrap">
+    <div>
+      <h2>Rooms people actually like using</h2>
+      <p>Whether it is a new build, a refresh of aging gear or a standard rolled out across dozens of rooms, we work around your schedule and your occupants.</p>
+    </div>
+    <div>
+      <div class="tags" id="tags"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About 3C Control Systems</h2>
+      <p>3CCS is a new AV control company backed by more than 10 years of experience in the AV industry. That time in the field, from classrooms and conference rooms to auditoriums and event spaces, shapes how every system is built and supported.</p>
+      <p>We write code we would want to inherit: structured, commented and tested before it ever reaches a live room.</p>
+    </div>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk about your system</h2>
+      <p style="color:var(--mute);margin-top:16px">Send a few details and we will get back to you within one business day.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:info@3CCS.tech">info@3CCS.tech</a></dd></div>
+        <div><dt>Service area</dt><dd>Nationwide across the United States</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">What do you need?
+        <select id="f-type" name="type">
+          <option>New room or system programming</option>
+          <option>Prebuilt Crestron program license</option>
+          <option>Upgrade or platform migration</option>
+          <option>Touch panel UI work</option>
+          <option>Troubleshooting or support</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label class="full">Project details<textarea id="f-msg" name="message" placeholder="Room count, control platform, timeline..."></textarea></label>
+      <div class="full"><button class="btn" type="submit">Send request</button></div>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="logo.webp" alt="3CCS">
+    <span>© 2026 3C Control Systems, LLC</span>
+    <span><a href="#services">Services</a> · <a href="#license">Crestron license</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const icons={
+    code:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 12L5 22l10 10M29 12l10 10-10 10M25 8l-6 28"/></svg>',
+    tp:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="8" width="34" height="24" rx="3"/><rect x="10" y="13" width="10" height="7" rx="1"/><rect x="24" y="13" width="10" height="7" rx="1"/><path d="M10 26h24M14 38l4-6M30 38l-4-6"/></svg>',
+    dsp:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 22h4l4-10 6 20 6-16 4 6h8"/></svg>',
+    plan:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="6" width="34" height="32" rx="2"/><rect x="10" y="12" width="8" height="6"/><rect x="26" y="12" width="8" height="6"/><rect x="18" y="26" width="8" height="6"/><path d="M14 18v4h16v-4M22 22v4"/></svg>',
+    field:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M27 6a9 9 0 0 0-8 12L6 31a3.5 3.5 0 0 0 5 5l13-13a9 9 0 0 0 12-8l-6 2-4-4z"/></svg>',
+    life:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="22" cy="22" r="16"/><path d="M22 12v10l7 5"/></svg>'
+  };
+  const svc=[
+    ['code','Control system programming','Room and campus control code for processors, switchers and conferencing gear, structured so it is easy to service and scale.',['Crestron','Extron','AMX','Q-SYS']],
+    ['tp','Touch panel UI design','Clean, branded interfaces anyone can walk up to and use, from one-button room start to multi-zone divisible spaces.',['Touch panels','Mobile control','Scheduling panels']],
+    ['dsp','DSP and audio','Mic, speaker and echo-cancellation setup so far-end callers hear every seat, tuned to the room.',['Q-SYS Designer','Biamp Tesira','Shure / Sennheiser mics']],
+    ['plan','System design and documentation','Signal flow drawings, control logic specs and room standards your installers and help desk can work from.',['Signal flow','Room standards','As-builts']],
+    ['field','Commissioning and startup','On-site testing of every source, display and call path, with end users trained before handover.',['Room checkout','Tuning','User training']],
+    ['life','Support and upgrades','Service calls, remote monitoring and migrations off end-of-life hardware, planned around your calendar.',['Remote support','Monitoring','Platform migrations']]
+  ];
+  document.getElementById('svcGrid').innerHTML=svc.map(([i,t,d,tags])=>`<div class="card">${icons[i]}<h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const mrows=[['Room name','Conference room A'],['Location','Building 2, floor 3'],['Help number','(555) 555-0142'],['Sources','Laptop, Wireless, Video call, Cable'],['Destinations','Front display, Rear display'],['DSP','QSC Q-SYS · 10.0.0.20']];
+  document.getElementById('mrows').innerHTML=mrows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+  const stats=[['8 × 8','video sources and displays'],['50','named audio controls'],['10','devices monitored']];
+  document.getElementById('stats').innerHTML=stats.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('');
+
+  const steps=[
+    ['Assess','Site survey, drawings review and a clear scope.'],
+    ['Design','Control spec, signal flow and touch panel mockups you approve.'],
+    ['Build','Code and UI built and tested on the bench before site.'],
+    ['Commission','On-site checkout, DSP tuning and end-user training.'],
+    ['Support','As-built docs, code backups and a team that picks up the phone.']
+  ];
+  document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><div class="bar"></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const tags=['Corporate meeting rooms','Boardrooms','Higher education','K-12 classrooms','Houses of worship','Hospitality and venues'];
+  document.getElementById('tags').innerHTML=tags.map(t=>`<span>${t}</span>`).join('');
+
+  const vals=[
+    ['10+ years','In the AV industry, programming and supporting real rooms.'],
+    ['Clean code','Structured, commented logic your team can maintain.'],
+    ['Clear communication','Weekly updates and no surprises on scope or cost.'],
+    ['Complete documentation','As-builts, signal flow and code backups delivered with every job.']
+  ];
+  document.getElementById('vals').innerHTML=vals.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
+
+  // Set FORM_ENDPOINT to a form service URL (e.g. https://formspree.io/f/xxxx) to receive
+  // submissions directly. Left empty, the form opens the visitor's email app instead.
+  const FORM_ENDPOINT='';
+  const TO='info@3CCS.tech';
+  const form=document.getElementById('form'),sent=document.getElementById('sent');
+  const say=t=>{sent.textContent=t;sent.style.display='block'};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(form));
+    if(!d.name||!d.email){say('Please add your name and email.');return}
+    if(FORM_ENDPOINT){
+      try{
+        const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
+        if(!r.ok)throw 0;
+        form.reset();say('Thanks. Your request was sent and we will reply within one business day.');
+      }catch(_){say('Sorry, that did not go through. Please email '+TO+' directly.')}
+      return;
+    }
+    const body=`Name: ${d.name}\nCompany: ${d.company||''}\nEmail: ${d.email}\nPhone: ${d.phone||''}\nNeed: ${d.type}\n\n${d.message||''}`;
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Project request: '+d.type)+'&body='+encodeURIComponent(body);
+    say('Your email app should open with the details filled in. If it does not, email '+TO+' directly.');
+  });
+}
+</script>
+</body>
+</html>
