@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3CCS | AV control systems</title>
-<meta name="description" content="3C Control Systems, LLC programs and commissions AV control systems and offers a prebuilt, licensed Crestron program. Serving the United States.">
+<meta name="description" content="3C Control Systems, LLC programs AV control systems and offers a prebuilt, licensed Crestron program. Serving the United States.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +58,8 @@ nav a.cta:hover{background:var(--red2)}
 .svc{background:var(--bg2)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:40px}
 .head p{color:var(--mute);max-width:36em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{background:var(--bg2);padding:28px;display:flex;flex-direction:column;gap:12px}
+.grid{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{flex:1 1 300px;background:var(--bg2);padding:28px;display:flex;flex-direction:column;gap:12px}
 .card svg{width:44px;height:44px;color:var(--red)}
 .card p{color:var(--mute)}
 .card ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
@@ -174,12 +174,12 @@ footer img{height:34px;width:auto}
     <div>
       <img class="logo" src="logo.webp" alt="3CCS, 3C Control Systems">
       <h1>AV control that just works when the meeting starts.</h1>
-      <p class="lede">3C Control Systems, LLC programs and commissions audio-visual control systems, from a single huddle room to a full campus. One tap on the touch panel and the display, cameras, mics and audio are ready.</p>
+      <p class="lede">3C Control Systems, LLC programs audio-visual control systems, from a single huddle room to a full campus. One tap on the touch panel and the display, cameras, mics and audio are ready.</p>
       <div class="btns">
         <a class="btn" href="#contact">Start a project</a>
         <a class="btn ghost" href="#services">See what we do</a>
       </div>
-      <div class="facts"><span>Crestron, Extron and Q-SYS programming</span><span>Prebuilt Crestron program license</span><span>On-site commissioning</span></div>
+      <div class="facts"><span>Crestron, Extron and Q-SYS programming</span><span>Prebuilt Crestron program license</span><span>Q-SYS and Biamp Tesira audio</span></div>
     </div>
 
     <svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a conference room: wall display, equipment rack with control processor, DSP and matrix switcher, and a touch panel on the table controlling the room">
@@ -401,7 +401,6 @@ footer img{height:34px;width:auto}
     ['tp','Touch panel UI design','Clean, branded interfaces anyone can walk up to and use, from one-button room start to multi-zone divisible spaces.',['Touch panels','Mobile control','Scheduling panels']],
     ['dsp','DSP and audio','Mic, speaker and echo-cancellation setup so far-end callers hear every seat, tuned to the room.',['Q-SYS Designer','Biamp Tesira','Shure / Sennheiser mics']],
     ['plan','System design and documentation','Signal flow drawings, control logic specs and room standards your installers and help desk can work from.',['Signal flow','Room standards','As-builts']],
-    ['field','Commissioning and startup','On-site testing of every source, display and call path, with end users trained before handover.',['Room checkout','Tuning','User training']],
     ['life','Support and upgrades','Service calls, remote monitoring and migrations off end-of-life hardware, planned around your calendar.',['Remote support','Monitoring','Platform migrations']]
   ];
   document.getElementById('svcGrid').innerHTML=svc.map(([i,t,d,tags])=>`<div class="card">${icons[i]}<h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -415,7 +414,7 @@ footer img{height:34px;width:auto}
     ['Assess','Site survey, drawings review and a clear scope.'],
     ['Design','Control spec, signal flow and touch panel mockups you approve.'],
     ['Build','Code and UI built and tested on the bench before site.'],
-    ['Commission','On-site checkout, DSP tuning and end-user training.'],
+    ['Deliver','Tested program, panel files and documentation handed to your team.'],
     ['Support','As-built docs, code backups and a team that picks up the phone.']
   ];
   document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><div class="bar"></div><h3>${t}</h3><p>${d}</p></div>`).join('');
