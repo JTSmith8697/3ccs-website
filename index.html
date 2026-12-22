@@ -97,6 +97,10 @@ nav a.cta:hover{background:var(--red2)}
 .stats div{background:#0b0b0c;border:1px solid #2f2f34;border-radius:6px;padding:12px 14px}
 .stats b{display:block;font-style:italic;font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--red2);line-height:1.1}
 .stats span{font-size:13px;color:var(--mute)}
+.lic .wrap+.wrap{display:block;margin-top:clamp(40px,5vw,64px)}
+.incl{font-size:24px;margin-bottom:20px}
+.lic .card{background:var(--panel)}
+.lic .grid{background:var(--line)}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
 @media(max-width:520px){.pick{grid-template-columns:minmax(0,1fr)}}
 .pick div{border-top:3px solid var(--red);background:#0b0b0c;padding:12px 14px;border-radius:0 0 6px 6px}
@@ -284,15 +288,12 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <div>
       <h2>Prebuilt Crestron program, licensed and ready to scale</h2>
-      <p class="lede">Not every room needs code written from scratch. Our licensed Crestron program is already built and tested. Each room is set up from a web page on the processor, not by recompiling, so a new space goes live faster and every room behaves the same way.</p>
+      <p class="lede">Not every room needs code written from scratch. Our licensed Crestron program is already built and tested. Each room is set up from a web page on the processor, not by recompiling, so a new space goes live faster and every room behaves the same way, from a huddle room to an auditorium.</p>
       <ul class="feat">
-        <li><b>Set up in a browser.</b> Room details, video, audio, cameras and touch panels are all configured on a settings page hosted by the processor. Changes take effect on save.</li>
-        <li><b>Video your way.</b> Crestron DM switchers up to 32 by 32, DM and HD-MD presentation switchers, or a DM NVX network with up to 32 endpoints.</li>
-        <li><b>Display control built in.</b> Power and input over CEC, RS-232 or IP, with drivers for Samsung, LG and Sony TVs and Epson, BenQ and Optoma projectors, plus custom command strings for anything else.</li>
-        <li><b>Q-SYS and Biamp Tesira.</b> Up to 50 named volume, mute, routing and preset controls, over Telnet or SSH for Tesira, with automatic reconnect.</li>
-        <li><b>Camera control.</b> Up to 8 PTZ cameras over VISCA (IP or RS-232) or Panasonic AW, with pan, tilt, zoom and 5 presets each. Hold a preset to save it.</li>
-        <li><b>Branded touch panels, loaded for you.</b> One modern design runs on up to 6 panels per room, from the TSW-560 up to the latest TSW and TS 80 series. Upload a logo, background and colors, choose the pages, and the processor loads every panel itself.</li>
-        <li><b>Easy to troubleshoot.</b> A browser debug page on the processor shows the live log and panel signals, with no laptop software needed.</li>
+        <li><b>Set up in a browser.</b> Every room setting lives on a settings page hosted by the processor, with the last 20 saved versions kept for one-click restore.</li>
+        <li><b>Branded panels, loaded for you.</b> Upload a logo, background and colors, pick the pages, and the processor loads every touch panel itself.</li>
+        <li><b>Rooms that look after themselves.</b> Scheduled and vacancy shutdowns, live status of every device, and help requests sent straight to Teams, Slack or email.</li>
+        <li><b>Built to be supported.</b> A browser debug page, Fusion and XiO Cloud reporting, and passwords that never leave the processor.</li>
       </ul>
       <div class="btns"><a class="btn" href="#contact">Ask about licensing</a></div>
     </div>
@@ -300,7 +301,7 @@ footer img{height:44px;width:auto}
       <div class="core"><b>3CCS Crestron program</b><span>One licensed codebase</span></div>
       <div class="cfg">configured per room in a browser</div>
       <div class="form-mock">
-        <div class="mtabs"><span class="on">General</span><span>Video</span><span>Audio</span><span>Cameras</span><span>Touch panels</span></div>
+        <div class="mtabs"><span class="on">General</span><span>Video</span><span>Audio</span><span>Cameras</span><span>Conferencing</span><span>Lighting</span></div>
         <div class="mrows" id="mrows"></div>
         <div class="msave">Save changes</div>
       </div>
@@ -310,6 +311,10 @@ footer img{height:44px;width:auto}
         <div><b>Custom program</b><span>Unique spaces, special gear or workflows built to order.</span></div>
       </div>
     </div>
+  </div>
+  <div class="wrap">
+    <h3 class="incl">What the program controls</h3>
+    <div class="grid" id="licGrid"></div>
   </div>
 </section>
 
@@ -405,7 +410,20 @@ footer img{height:44px;width:auto}
   ];
   document.getElementById('svcGrid').innerHTML=svc.map(([i,t,d,tags])=>`<div class="card">${icons[i]}<h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-  const mrows=[['Room name','Conference room A'],['Video transport','DM NVX · 4 encoders, 2 decoders'],['Displays','Front TV · Samsung · CEC'],['DSP','Biamp Tesira · SSH'],['Cameras','Front camera · VISCA over IP'],['Panels','TSW-1070 · table, TSW-770 · door']];
+  const lic=[
+    ['Video switching','Crestron DM switchers up to 32 by 32, DM and HD-MD presentation switchers, or a DM NVX network with up to 32 endpoints.',['DM','HD-MD','DM NVX']],
+    ['Displays and projectors','Power and input over CEC, RS-232 or IP, with power feedback, warming and cooling shown on the panel, and screen and lift relays for projectors.',['LG','Samsung','Sony','Sharp','Epson','Panasonic','Christie','Custom commands']],
+    ['Audio and DSP','Source and speech volume, mutes and level controls, plus audio-only calls on the DSP dialer.',['Q-SYS','Biamp Tesira','BSS Soundweb London']],
+    ['Video conferencing','A Conference page with keypad, call, share, mic mute and up to 16 speed dials. One mic mute stays in sync across the panel, codec, DSP and ceiling mics.',['Cisco RoomOS','Zoom Rooms','Microsoft Teams Rooms','Shure MXA','Sennheiser']],
+    ['Cameras','Up to 8 PTZ cameras with pan, tilt, zoom, presets and a live preview on the panel.',['VISCA IP and RS-232','Panasonic AW','Crestron 1 Beyond']],
+    ['Lighting, shades and climate','Lighting and shade scenes, optionally run when the room turns on or shuts down, and a Climate page for the room thermostat.',['Lutron','TCP, UDP, RS-232','Relays','Horizon thermostat']],
+    ['Room extras','Wireless presentation details on the source tile, the room calendar\'s now and next on the panel, and an optional PIN lock.',['AirMedia','Microsoft 365 calendar','iCal','PIN lock']],
+    ['Automation and alerts','Scheduled shutdowns, occupancy sensors, offline alerts and a Status page covering every panel, DSP, display, camera and device.',['Occupancy sensors','Teams','Slack','Email']],
+    ['Touch panels and integrations','Up to 6 panels per room, from the TSW-560 to the latest 80 series, and an HTTPS control API for schedulers, button panels or a Teams Room\'s room controls.',['TSW and TS panels','Fusion','XiO Cloud','Control API']]
+  ];
+  document.getElementById('licGrid').innerHTML=lic.map(([t,d,tags])=>`<div class="card"><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+  const mrows=[['Room name','Conference room A'],['Video transport','DM NVX · 4 encoders, 2 decoders'],['Displays','Front TV · Samsung · CEC'],['DSP','Biamp Tesira · SSH'],['Conferencing','Zoom Room · 16 contacts'],['Lighting','Lutron · 4 scenes'],['Panels','TSW-1070 · table, TSW-770 · door']];
   document.getElementById('mrows').innerHTML=mrows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   const stats=[['32 × 32','DM switching or 32 NVX endpoints'],['8','PTZ cameras per room'],['6','touch panels per room']];
   document.getElementById('stats').innerHTML=stats.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('');
