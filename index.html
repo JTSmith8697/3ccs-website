@@ -290,10 +290,10 @@ footer img{height:44px;width:auto}
       <h2>Prebuilt Crestron program, licensed and ready to scale</h2>
       <p class="lede">Not every room needs code written from scratch. Our licensed Crestron program is already built and tested. Each room is set up from a web page on the processor, not by recompiling, so a new space goes live faster and every room behaves the same way, from a huddle room to an auditorium.</p>
       <ul class="feat">
-        <li><b>Set up in a browser.</b> Every room setting lives on a settings page hosted by the processor, with the last 20 saved versions kept for one-click restore.</li>
+        <li><b>Set up in a browser.</b> Every room setting lives on a secure settings page hosted by the processor, with installer and owner sign-ins, a setup checklist, room templates, device tests, change history and one-click restore of earlier versions.</li>
         <li><b>Branded panels, loaded for you.</b> Upload a logo, background and colors, pick the pages, and the processor loads every touch panel itself.</li>
-        <li><b>Rooms that look after themselves.</b> Scheduled and vacancy shutdowns, live status of every device, and help requests sent straight to Teams, Slack or email.</li>
-        <li><b>Built to be supported.</b> A browser debug page, Fusion and XiO Cloud reporting, and passwords that never leave the processor.</li>
+        <li><b>Rooms that look after themselves.</b> Scheduled and vacancy shutdowns, automatic recovery when a device drops, and help requests sent straight to Teams, Slack or email.</li>
+        <li><b>Built to be supported.</b> A browser debug page, syslog, Fusion and XiO Cloud reporting, a fleet view by building and floor, and passwords that never leave the processor.</li>
       </ul>
       <div class="btns"><a class="btn" href="#contact">Ask about licensing</a></div>
     </div>
@@ -418,8 +418,12 @@ footer img{height:44px;width:auto}
     ['Cameras','Up to 8 PTZ cameras with pan, tilt, zoom, presets and a live preview on the panel.',['VISCA IP and RS-232','Panasonic AW','Crestron 1 Beyond']],
     ['Lighting, shades and climate','Lighting and shade scenes, optionally run when the room turns on or shuts down, and a Climate page for the room thermostat.',['Lutron','TCP, UDP, RS-232','Relays','Horizon thermostat']],
     ['Room extras','Wireless presentation details on the source tile, the room calendar\'s now and next on the panel, and an optional PIN lock.',['AirMedia','Microsoft 365 calendar','iCal','PIN lock']],
-    ['Automation and alerts','Scheduled shutdowns, occupancy sensors, offline alerts and a Status page covering every panel, DSP, display, camera and device.',['Occupancy sensors','Teams','Slack','Email']],
-    ['Touch panels and integrations','Up to 6 panels per room, from the TSW-560 to the latest 80 series, and an HTTPS control API for schedulers, button panels or a Teams Room\'s room controls.',['TSW and TS panels','Fusion','XiO Cloud','Control API']]
+    ['Meeting flow','Room modes, source presets, auto-switching, warm-up and start-up levels, a meeting-end warning with an Extend button, USB switching and on-screen remotes for source devices.',['Room modes','Source presets','Extend','Device remotes']],
+    ['Divisible and overflow rooms','Combine any grouping of rooms, by hand or from partition sensors, and send a presentation to overflow spaces. Combined NVX rooms tune straight to the chosen stream.',['Room combine','Partition sensors','Overflow']],
+    ['Lecture capture','A Record button on the panel for room recording, stopped automatically by the privacy button.',['Epiphan Pearl','Extron SMP']],
+    ['Safety and privacy','A fire alarm input that mutes the room and shows a message on the panels, a privacy button that holds mics muted and parks cameras, volume limits and network power outlets that follow the room.',['Fire alarm','Privacy','Volume limits','Network power']],
+    ['Monitoring and analytics','Live status of every device, reliability history, room usage with people counts and booked against used, display, lamp and filter hours, wireless mic batteries and firmware checks, with offline alerts by Teams, Slack or email.',['Usage reports','Mic batteries','Lamp hours','Alerts']],
+    ['Touch panels and integrations','Up to 6 panels per room, from the TSW-560 to the latest 80 series, with translatable panel text and a help QR code, plus an HTTPS control API for schedulers, button panels or a Teams Room\'s room controls.',['TSW and TS panels','Fusion','XiO Cloud','Control API']]
   ];
   document.getElementById('licGrid').innerHTML=lic.map(([t,d,tags])=>`<div class="card"><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
