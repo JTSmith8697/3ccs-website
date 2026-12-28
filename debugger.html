@@ -45,7 +45,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 </nav>
 <main>
 <h1>3CCS Signal Debugger User Guide</h1>
-<p class="lede">The 3CCS Signal Debugger is a free Windows application for viewing and testing SIMPL program signals. This guide covers version 0.12.3.</p>
+<p class="lede">The 3CCS Signal Debugger is a free Windows application for viewing and testing SIMPL program signals. This guide covers version 0.13.1.</p>
 
 <h2 id="supported">Supported Processors</h2>
 <table>
@@ -128,11 +128,16 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 
 <h2 id="setup">Device Setup</h2>
 <p>Device Setup reads and changes settings and IP tables on DM NVX units and TSW-70 Series touch screens, routes NVX streams, and loads projects and firmware on touch screens. Every change is listed for confirmation before it is sent.</p>
-<p class="warn">NVX routing and touch screen firmware updates have only been tested with simulated devices. Start with one device, and do not turn a touch screen off while its firmware is updating.</p>
+<ul>
+<li><b>IP Table:</b> for a single device, choose the entry to change or add a new one. Changing the IP ID moves the entry.</li>
+<li><b>First Login:</b> creates the same administrator account on one or more devices that have never been set up. It is also available in Find Devices. Devices that already have a login are not changed. Record the user name and password, because a lost login requires a factory reset.</li>
+</ul>
+<p class="warn">First Login, NVX routing and touch screen firmware updates have only been tested with simulated devices. Start with one device, and do not turn a touch screen off while its firmware is updating.</p>
 
 <h2 id="files">Logs &amp; Saved Data</h2>
 <ul>
 <li>Every connection is logged to <code>%LOCALAPPDATA%\3CCS Signal Debugger\logs</code>, up to 100 MB each. Logs contain all traced values, including text sent by the program. They are not deleted automatically and can be turned off in the Logging menu.</li>
+<li>Device Setup changes and device responses are logged to <code>%LOCALAPPDATA%\3CCS Signal Debugger\device-changes.log</code>. The log contains device addresses and IP table details, but no logins or tokens.</li>
 <li>Program backups are stored in <code>%LOCALAPPDATA%\3CCS Signal Debugger\backups</code>.</li>
 <li>Projects, snippets and tests are stored in <code>%APPDATA%\3CCS Signal Debugger</code>.</li>
 </ul>
@@ -147,6 +152,21 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <p>Questions and feature requests: <a href="mailto:info@3CCS.tech?subject=Signal%20Debugger">info@3CCS.tech</a></p>
 
 <h2 id="changelog">Changelog</h2>
+<h3>Version 0.13.1<span class="rel">December 28, 2026</span></h3>
+<p><b>Fixes in Device Setup</b></p>
+<ul>
+<li>Touch screens no longer refuse changes. The application now sends the security token they request at login.</li>
+<li>IP table changes are sent in the format that TSW-70 Series touch screens accept.</li>
+<li>Changing the IP ID of an entry now moves that entry. Previously, a second entry was added and the original was left in place.</li>
+<li>IP tables can be changed on firmware that only has the older table format.</li>
+<li>When a device refuses a change, its own reason is shown.</li>
+</ul>
+<p><b>New</b></p>
+<ul>
+<li>First Login creates the same administrator account on several devices that have never been set up.</li>
+<li>For a single device, the IP Table window lets you choose an entry to change or add a new one.</li>
+<li>Device Setup changes and device responses are recorded in a log on the PC.</li>
+</ul>
 <h3>Version 0.12.3<span class="rel">December 28, 2026. First public release</span></h3>
 <ul><li>License terms included in <code>LICENSE.txt</code>.</li></ul>
 <h3>Development versions</h3>
