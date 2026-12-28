@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3CCS Signal Debugger user guide and changelog</title>
+<meta name="description" content="User guide, supported processors and changelog for the 3CCS Signal Debugger, a free Windows application for viewing and testing SIMPL program signals.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--bg2:#111112;--panel:#18181a;--line:#2a2a2d;--ink:#f4f4f5;--mute:#a8a8ae;--red:#e3101b;--red2:#ff3b44}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}a:hover{color:var(--red2)}
+a:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+h1,h2,h3{font-style:italic;font-weight:800;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}h3{font-size:19px;font-weight:700;margin-top:28px}
+p,ul,ol{margin:12px 0 0}ul,ol{padding-left:22px}li{margin-top:6px}li::marker{color:var(--red2)}
+main p,main li{color:#d6d6da}main b{color:var(--ink)}
+code{font:14px ui-monospace,Consolas,monospace;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:rgba(7,7,7,.95);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+header div{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+header img{height:50px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:var(--red2);color:#fff}
+.page{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) max(5vw,16px);display:grid;grid-template-columns:220px minmax(0,760px);gap:64px}
+.toc{position:sticky;top:104px;align-self:start;display:grid;gap:2px;font-size:15px}
+.toc a{color:var(--mute);text-decoration:none;padding:6px 0}.toc a:hover{color:var(--ink)}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr);gap:28px}.toc{position:static;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.toc a{padding:10px 0}}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}td,th{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.warn{background:#2a0b0d;border:1px solid var(--red);border-radius:6px;padding:12px 16px}
+.lede{font-size:18px}
+.rel{color:var(--mute);font-weight:500;font-style:normal;font-size:15px;margin-left:8px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:24px max(5vw,16px)}footer div{max-width:1240px;margin:0 auto}
+</style>
+</head>
+<body>
+<header><div><a href="index.html" aria-label="3CCS home"><img src="logo.webp" alt="3CCS"></a><a class="btn" href="index.html#debugger">Download</a></div></header>
+<div class="page">
+<nav class="toc" aria-label="On this page">
+<a href="#supported">Supported Processors</a><a href="#install">Installation</a><a href="#connect">Connecting</a><a href="#signals">Viewing Signals</a><a href="#set">Setting Signals</a><a href="#tests">Automated Signal Testing</a><a href="#tools">Processor Tools</a><a href="#projects">Project Management</a><a href="#setup">Device Setup</a><a href="#files">Logs &amp; Saved Data</a><a href="#trouble">Troubleshooting</a><a href="#changelog">Changelog</a>
+</nav>
+<main>
+<h1>3CCS Signal Debugger User Guide</h1>
+<p class="lede">The 3CCS Signal Debugger is a free Windows application for viewing and testing SIMPL program signals. This guide covers version 0.12.3.</p>
+
+<h2 id="supported">Supported Processors</h2>
+<table>
+<tr><th>System</th><th>Connection</th><th>Requirements</th></tr>
+<tr><td>3-Series and 4-Series control processors</td><td><code>direct</code></td><td>SSH turned on, and a login for the processor</td></tr>
+<tr><td>VC-4 rooms</td><td><code>vc4</code></td><td>Room running with Debugging on, a token that is not read-only, and the server setup in Crestron Online Help 1001246 and 1001249</td></tr>
+<tr><td>2-Series control processors</td><td colspan="2">Not supported</td></tr>
+</table>
+
+<h2 id="install">Installation</h2>
+<ol>
+<li>Download the zip file and extract the folder to any location on a PC running 64-bit Windows 10 or 11.</li>
+<li>Run <code>3CCS-Signal-Debugger.exe</code>. No other software is required.</li>
+</ol>
+<p>The application is not code-signed, so Windows may warn about an unknown publisher. Only run a copy downloaded from 3ccs.tech or the 3CCS release page on GitHub.</p>
+
+<h2 id="connect">Connecting</h2>
+<h3>Control processors</h3>
+<ol>
+<li>Select type <code>direct</code>, then enter the processor address, program slot, user name and password.</li>
+<li>Select <b>Connect</b>. On the first connection, confirm the processor's identity. A warning appears if that identity changes later.</li>
+<li>The <code>.sig</code> file is downloaded from the processor. If the processor does not have one, open the <code>.sig</code> from the exact program that is running.</li>
+</ol>
+<h3>VC-4 rooms</h3>
+<ol>
+<li>Select type <code>vc4</code>, then enter the server address, room ID and token.</li>
+<li>Open the <code>.sig</code> from the program in that room. VC-4 does not provide it.</li>
+<li>On the first connection, review and accept the server's certificate. The token is not sent until it is accepted.</li>
+</ol>
+<p>Crestron does not document this connection, so a VC-4 update may affect it.</p>
+<p>Use <b>Saved</b> to store a connection. Saved passwords and tokens are encrypted by Windows for the current user on that PC. Select <b>Simulate</b> to try the application with a <code>.sig</code> file and no processor.</p>
+
+<h2 id="signals">Viewing Signals</h2>
+<ul>
+<li>All signals are monitored on connection. Current values appear in gray, followed by changes as they occur.</li>
+<li>Double-click a signal for details. Right-click to start or stop debugging, show or hide, synchronize, group or change its format.</li>
+<li>In <b>Filter</b>, <code>mute</code> matches part of a name, <code>ROOM[A].*</code> matches a pattern, and a leading <code>-</code> hides matches. The filter only changes what is listed.</li>
+<li>Press Ctrl+N to open another slot, processor or room in a new tab. Drag a tab out of the window, or use <b>Pop Out</b>, to view it separately.</li>
+</ul>
+<table>
+<tr><th>Keys</th><th>Action</th></tr>
+<tr><td>Alt+F or Ctrl+F</td><td>Find Signals</td></tr><tr><td>Alt+S</td><td>Debug Signals</td></tr><tr><td>Alt+T or Ctrl+T</td><td>Insert Timestamp</td></tr><tr><td>Alt+C</td><td>Clear Trace</td></tr><tr><td>Ctrl+N</td><td>New tab</td></tr>
+</table>
+
+<h2 id="set">Setting Signals</h2>
+<p class="warn">Setting a signal changes the connected system immediately.</p>
+<p>Signals are read-only when you connect. To set one, select it and tick <b>Allow changes</b>. The lock is restored after any disconnect.</p>
+<p>If "Wrong .sig" appears, the file is from a different compile. Changes stay locked until the matching file is opened.</p>
+
+<h2 id="tests">Automated Signal Testing</h2>
+<p>Select <b>Tests</b> to write a test with one step per line. Each check reports a pass or fail and a time, and results can be saved as a web page or CSV. Tests require <b>Allow changes</b> and list what they will change before running.</p>
+<table>
+<tr><th>Step</th><th>Example</th></tr>
+<tr><td>Pulse, press or release</td><td><code>pulse NAME</code></td></tr>
+<tr><td>Set a value</td><td><code>set NAME = 50%</code></td></tr>
+<tr><td>Wait</td><td><code>wait 1</code></td></tr>
+<tr><td>Check a value within a time</td><td><code>expect NAME = 1 within 2</code></td></tr>
+<tr><td>Check with a tolerance</td><td><code>expect NAME = 50% +-2%</code></td></tr>
+<tr><td>Check text or any change</td><td><code>expect NAME contains TEXT</code>, <code>expect NAME changes</code></td></tr>
+<tr><td>Ask for a value at run time</td><td><code>{?Room}</code></td></tr>
+</table>
+
+<h2 id="tools">Processor Tools</h2>
+<p>These tools require a <code>direct</code> connection, except Find Devices.</p>
+<ul>
+<li><b>Console:</b> send processor commands and read the error log. Confirmation is requested before common commands that interrupt or change a system, but that list is not complete.</li>
+<li><b>Snippets and macros:</b> save a command, or several to run in order. They are stored as plain text, so do not include passwords.</li>
+<li><b>Files:</b> browse, download, upload, rename and delete files on the processor.</li>
+<li><b>Load Program to Processor:</b> replaces the program in the slot and stops the systems it controls while it loads. Keep a copy of the previous program, because the processor may not have one to back up.</li>
+<li><b>Reset Program:</b> restarts the program in the slot after confirmation.</li>
+<li><b>Find Devices:</b> lists Crestron devices on the local network. It cannot see other subnets or devices with autodiscovery off. Close Crestron Toolbox first, because both use the same port.</li>
+</ul>
+
+<h2 id="projects">Project Management</h2>
+<ul>
+<li><b>Projects:</b> group the processors on a job, read the program in each slot, and load the assigned programs in sequence. Loading stops at the first problem.</li>
+<li><b>Processor diagnostics (Health Check):</b> reads firmware, uptime, error logs and offline IP table entries from each processor and creates one report. It makes no changes. VC-4 rooms are not included.</li>
+<li><b>Export Job and Import Job:</b> share a project, snippets and signal tests in one file. Saved logins in the file are encrypted with a password you choose, which cannot be recovered. All other contents are readable. Program files are not included.</li>
+</ul>
+
+<h2 id="setup">Device Setup</h2>
+<p>Device Setup reads and changes settings and IP tables on DM NVX units and TSW-70 Series touch screens, routes NVX streams, and loads projects and firmware on touch screens. Every change is listed for confirmation before it is sent.</p>
+<p class="warn">NVX routing and touch screen firmware updates have only been tested with simulated devices. Start with one device, and do not turn a touch screen off while its firmware is updating.</p>
+
+<h2 id="files">Logs &amp; Saved Data</h2>
+<ul>
+<li>Every connection is logged to <code>%LOCALAPPDATA%\3CCS Signal Debugger\logs</code>, up to 100 MB each. Logs contain all traced values, including text sent by the program. They are not deleted automatically and can be turned off in the Logging menu.</li>
+<li>Program backups are stored in <code>%LOCALAPPDATA%\3CCS Signal Debugger\backups</code>.</li>
+<li>Projects, snippets and tests are stored in <code>%APPDATA%\3CCS Signal Debugger</code>.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<ul>
+<li><b>A large program slows the processor:</b> select Debugging Settings &gt; Signal Mode &gt; Send Only Specified Signals.</li>
+<li><b>VC-4 returns a 404 error:</b> the HTTPS and <code>/Debug</code> forwarding setup is missing on the server. See Crestron Online Help 1001246 and 1001249.</li>
+<li><b>No devices found:</b> close Crestron Toolbox and allow the application through Windows Firewall.</li>
+<li><b>Serial values:</b> limited to 200 plain ASCII characters, without double quotes or control characters.</li>
+</ul>
+<p>Questions and feature requests: <a href="mailto:info@3CCS.tech?subject=Signal%20Debugger">info@3CCS.tech</a></p>
+
+<h2 id="changelog">Changelog</h2>
+<h3>Version 0.12.3<span class="rel">December 28, 2026. First public release</span></h3>
+<ul><li>License terms included in <code>LICENSE.txt</code>.</li></ul>
+<h3>Development versions</h3>
+<p>Changes made before the first public release, grouped by version.</p>
+<h3>Version 0.12</h3>
+<ul><li>Processor diagnostics (Health Check) for every processor in a project.</li><li>Export Job and Import Job, with encrypted logins.</li><li>Automated signal testing with pass or fail reports.</li><li>Reset Program.</li></ul>
+<h3>Version 0.10 and 0.11</h3>
+<ul><li>Device Setup for DM NVX units and TSW-70 Series touch screens, including settings and IP tables.</li><li>NVX stream routing, and project and firmware loading for touch screens.</li></ul>
+<h3>Version 0.9</h3>
+<ul><li>All connections are made directly. Crestron Toolbox is no longer used.</li><li>2-Series processors are no longer supported.</li></ul>
+<h3>Version 0.8</h3>
+<ul><li>Direct VC-4 room connections, with server certificate confirmation.</li></ul>
+<h3>Version 0.7</h3>
+<ul><li>Files, Find Devices and Projects.</li><li>Separate windows for tabs, Trace, Console and Files.</li><li>Console snippets and macros.</li></ul>
+<h3>Version 0.5 and 0.6</h3>
+<ul><li>VC-4 room support.</li><li>Saved connections with encrypted passwords, tabs, signal filter and automatic logs.</li><li>Processor console and program loading.</li></ul>
+<h3>Version 0.3 and 0.4</h3>
+<ul><li>Signal monitoring, live trace and locked signal changes.</li><li>Direct SSH connections to 3-Series and 4-Series processors.</li></ul>
+
+<h2 id="notices">Notices</h2>
+<p>Use of the application is covered by <code>LICENSE.txt</code> in the download. Provided as is, with no warranty. Not affiliated with or endorsed by Crestron Electronics, Inc. Crestron, Crestron Toolbox and SIMPL+ are trademarks or registered trademarks of Crestron Electronics, Inc.</p>
+</main>
+</div>
+<footer><div>© 2026 3C Control Systems, LLC · <a href="index.html">3ccs.tech</a></div></footer>
+</body>
+</html>

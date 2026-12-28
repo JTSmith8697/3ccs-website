@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3CCS | AV control systems</title>
-<meta name="description" content="3C Control Systems, LLC programs AV control systems and offers a prebuilt, licensed Crestron program. Serving the United States.">
+<title>3CCS | AV Programming &amp; Control Systems</title>
+<meta name="description" content="3C Control Systems, LLC is an independent AV programming company. Crestron, AMX, Extron and Q-SYS control programming, DSP configuration, commissioning and configurable Crestron control software. Serving the United States.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,20 +79,15 @@ nav a.cta:hover{background:var(--red2)}
 .fan .core{background:var(--red);color:#fff;border-radius:6px;padding:16px 18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
 .fan .core b{font-style:italic;font-weight:800;font-size:20px}
 .fan .core span{font-size:14px;color:#ffe3e4}
-.fan .cfg{font-size:14px;color:var(--mute);text-align:center}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
-.rooms div{background:#0b0b0c;border:1px solid #2f2f34;border-radius:6px;padding:12px 14px}
-.rooms b{display:block;font-weight:600}
-.rooms span{font-size:13px;color:var(--mute)}
-.form-mock{background:#0b0b0c;border:1px solid #2f2f34;border-radius:8px;overflow:hidden}
-.mtabs{display:flex;flex-wrap:wrap;border-bottom:1px solid #2f2f34}
-.mtabs span{padding:10px 14px;font-size:13px;color:var(--mute)}
-.mtabs span.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
-.mrows{display:grid;gap:8px;padding:14px}
-.mrows div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.mrows span{color:var(--mute)}
-.mrows b{font-weight:500;background:#151517;border:1px solid #2f2f34;border-radius:4px;padding:5px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.msave{margin:0 14px 14px;background:var(--red);color:#fff;font-weight:600;font-size:14px;border-radius:4px;padding:8px 12px;width:max-content}
+.shot{margin:0}
+.shot a{display:block;border:1px solid #2f2f34;border-radius:8px;overflow:hidden;background:#0b0b0c}
+.shot a:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.shot img{width:100%;height:auto}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start}
+.spec{margin:24px 0 0;display:grid;gap:14px}
+.spec dt{font-weight:600}
+.spec dd{margin:2px 0 0;color:var(--mute);max-width:38em}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stats div{background:#0b0b0c;border:1px solid #2f2f34;border-radius:6px;padding:12px 14px}
 .stats b{display:block;font-style:italic;font-weight:800;font-size:clamp(22px,3vw,30px);color:var(--red2);line-height:1.1}
@@ -116,29 +111,16 @@ nav a.cta:hover{background:var(--red2)}
 .dbg .needs{color:var(--mute);font-size:15px;margin-top:18px;max-width:38em}
 .dbg .grid{margin-top:clamp(36px,5vw,56px)}
 .dbg .legal{font-size:13px;color:var(--mute);margin-top:20px;max-width:80em}
-.win{background:#0b0b0c;border:1px solid #2f2f34;border-radius:8px;overflow:hidden}
-.win .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#000;border-bottom:3px solid var(--red);padding:12px 16px;font-weight:600;font-size:14px;letter-spacing:.04em}
-.win .bar span{background:#12361f;color:#7ee2a0;border-radius:12px;padding:2px 12px;font-size:13px;letter-spacing:0}
-.win .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-.win .sigs{border-right:1px solid #2f2f34}
-.win .sigs,.win .trace{padding:14px 16px;font-size:14px}
-.win h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
-.win .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:4px 0}
-.win .row b{font-weight:600}
-.win .trace .row{grid-template-columns:7em minmax(0,1fr) auto;font-variant-numeric:tabular-nums}
-.win .row span,.win .row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.win .row .t,.win .old{color:var(--mute)}
-@media(max-width:560px){.win .body{grid-template-columns:minmax(0,1fr)}.win .sigs{border-right:0;border-bottom:1px solid #2f2f34}}
 
 /* process */
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}}
 .step{position:relative;padding:22px 20px 22px 0}
 .step .bar{height:6px;background:var(--red);transform:skewX(-20deg);margin-bottom:20px}
-.step:nth-child(2) .bar{opacity:.85}.step:nth-child(3) .bar{opacity:.7}.step:nth-child(4) .bar{opacity:.55}.step:nth-child(5) .bar{opacity:.4}
+.step:nth-child(2) .bar{opacity:.85}.step:nth-child(3) .bar{opacity:.7}.step:nth-child(4) .bar{opacity:.55}.step:nth-child(5) .bar{opacity:.45}.step:nth-child(6) .bar{opacity:.35}
 .step h3{margin-bottom:8px}
 .step p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.step{padding:14px 0 14px 22px;border-left:4px solid var(--red)}.step .bar{display:none}}
+@media(max-width:1000px){.step{padding:14px 0 14px 22px;border-left:4px solid var(--red)}.step .bar{display:none}}
 
 /* industries */
 .ind{background:var(--red);color:#fff}
@@ -186,12 +168,12 @@ footer img{height:44px;width:auto}
     <a href="#top" aria-label="3CCS home"><img src="logo.webp" alt="3CCS"></a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#license">Crestron license</a>
+      <a href="#license">Crestron software</a>
       <a href="#debugger">Debugger</a>
-      <a href="#process">Process</a>
+      <a href="#process">Workflow</a>
       <a href="#industries">Industries</a>
       <a href="#about">About</a>
-      <a href="#contact" class="cta">Get a quote</a>
+      <a href="#contact" class="cta">Request a quote</a>
     </nav>
   </div>
 </header>
@@ -200,13 +182,13 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <div>
       <img class="logo" src="logo.webp" alt="3CCS, 3C Control Systems">
-      <h1>AV control that just works when the meeting starts.</h1>
-      <p class="lede">3C Control Systems, LLC programs audio-visual control systems, from a single huddle room to a full campus. One tap on the touch panel and the display, cameras, mics and audio are ready.</p>
+      <h1>Professional AV Programming &amp; Control Systems</h1>
+      <p class="lede">3C Control Systems, LLC (3CCS) is an independent AV programming company. 3CCS programs and commissions audio-visual control systems for conference rooms, classrooms, auditoriums, large venues and campus-wide systems.</p>
       <div class="btns">
-        <a class="btn" href="#contact">Start a project</a>
-        <a class="btn ghost" href="#services">See what we do</a>
+        <a class="btn" href="#contact">Request a quote</a>
+        <a class="btn ghost" href="#services">View services</a>
       </div>
-      <div class="facts"><span>Crestron, AMX, Extron and Q-SYS programming</span><span>Prebuilt Crestron program license</span><span>Q-SYS, Biamp and BSS audio</span></div>
+      <div class="facts"><span>Crestron Certified Programmer</span><span>Crestron, AMX, Extron and Q-SYS control</span><span>Q-SYS, Biamp and BSS DSP</span></div>
     </div>
 
     <svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a conference room: wall display, equipment rack with control processor, DSP and matrix switcher, and a touch panel on the table controlling the room">
@@ -300,8 +282,8 @@ footer img{height:44px;width:auto}
 <section class="svc band" id="services">
   <div class="wrap">
     <div class="head">
-      <h2>What we do</h2>
-      <p>Programming for integrators who need extra hands, or the full control job for end users. We work from your drawings or start from scratch.</p>
+      <h2>Programming &amp; Integration Services</h2>
+      <p>Control system and DSP programming for AV integrators and end users, working from existing drawings or a new design. Programming support is available remotely and onsite.</p>
     </div>
     <div class="grid" id="svcGrid"></div>
   </div>
@@ -310,33 +292,38 @@ footer img{height:44px;width:auto}
 <section class="lic band" id="license">
   <div class="wrap">
     <div>
-      <h2>Prebuilt Crestron program, licensed and ready to scale</h2>
-      <p class="lede">Not every room needs code written from scratch. Our licensed Crestron program is already built and tested. Each room is set up from a web page on the processor, not by recompiling, so a new space goes live faster and every room behaves the same way, from a huddle room to an auditorium.</p>
+      <h2>Configurable Crestron Control Software</h2>
+      <p class="lede">A licensed room control program for Crestron 4-Series processors. Sources, displays, audio, cameras and touch panels are configured on a web page hosted by the processor. Changing a room's configuration does not require recompiling the program.</p>
       <ul class="feat">
-        <li><b>Set up in a browser.</b> Every room setting lives on a secure settings page hosted by the processor, with installer and owner sign-ins, a setup checklist, room templates, device tests, change history and one-click restore of earlier versions.</li>
-        <li><b>Branded panels, loaded for you.</b> Upload a logo, background and colors, pick the pages, and the processor loads every touch panel itself.</li>
-        <li><b>Rooms that look after themselves.</b> Scheduled and vacancy shutdowns, automatic recovery when a device drops, and help requests sent straight to Teams, Slack or email.</li>
-        <li><b>Built to be supported.</b> A browser debug page, syslog, Fusion and XiO Cloud reporting, a fleet view by building and floor, and passwords that never leave the processor.</li>
+        <li><b>Web-Based Configuration.</b> Room settings are stored on the processor and edited in a browser, with separate installer and owner access, a setup checklist, room templates, device tests, change history and restore of earlier versions.</li>
+        <li><b>Touch Panel Customization &amp; Deployment.</b> Upload a logo, background and colors and select the pages to show. The processor then loads the finished project to each touch panel.</li>
+        <li><b>Automated Room Management.</b> Scheduled and vacancy shutdown, reconnection of offline devices, and help requests sent to Teams, Slack or email.</li>
+        <li><b>System Diagnostics &amp; Monitoring.</b> Browser debug page, syslog, Fusion and XiO Cloud reporting, and a multi-room view by building and floor.</li>
       </ul>
-      <div class="btns"><a class="btn" href="#contact">Ask about licensing</a></div>
+      <dl class="spec">
+        <div><dt>Supported processors</dt><dd>Crestron 4-Series control processors running firmware that supports .NET 8 SIMPL# Pro programs.</dd></div>
+        <div><dt>Licensing</dt><dd>Contact 3CCS for license terms and pricing.</dd></div>
+      </dl>
+      <div class="btns"><a class="btn" href="#contact">Request license information</a></div>
     </div>
-    <div class="fan" aria-label="One licensed program configured per room from a browser settings page">
-      <div class="core"><b>3CCS Crestron program</b><span>One licensed codebase</span></div>
-      <div class="cfg">configured per room in a browser</div>
-      <div class="form-mock">
-        <div class="mtabs"><span class="on">General</span><span>Video</span><span>Audio</span><span>Cameras</span><span>Conferencing</span><span>Lighting</span></div>
-        <div class="mrows" id="mrows"></div>
-        <div class="msave">Save changes</div>
-      </div>
+    <div class="fan">
+      <figure class="shot"><a href="assets/license/video.webp"><img src="assets/license/video.webp" width="2370" height="1175" alt="Video Control page of the configuration interface, with a DM-MD8X8 switcher selected and five sources assigned to switcher inputs"></a><figcaption>Video Control page. All interface images show sample data.</figcaption></figure>
       <div class="stats" id="stats"></div>
       <div class="pick">
-        <div><b>Prebuilt license</b><span>Standard rooms, fast rollouts, consistent user experience.</span></div>
-        <div><b>Custom program</b><span>Unique spaces, special gear or workflows built to order.</span></div>
+        <div><b>Licensed program</b><span>An existing program, configured for each room. Suited to standard rooms that use the supported equipment listed below.</span></div>
+        <div><b>Custom programming</b><span>Custom programming for project-specific requirements, on Crestron, AMX, Extron or Q-SYS.</span></div>
       </div>
     </div>
   </div>
   <div class="wrap">
-    <h3 class="incl">What the program controls</h3>
+    <h3 class="incl">Configuration Interface</h3>
+    <div class="shots">
+      <figure class="shot"><a href="assets/license/panels.webp"><img loading="lazy" src="assets/license/panels.webp" width="1776" height="470" alt="Touch Panel page listing two panels with their model, IP ID and address"></a><figcaption>Touch Panel page</figcaption></figure>
+      <figure class="shot"><a href="assets/license/status.webp"><img loading="lazy" src="assets/license/status.webp" width="1776" height="714" alt="Status page listing each device in the room as online"></a><figcaption>Status page</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <h3 class="incl">Supported Equipment &amp; Functions</h3>
     <div class="grid" id="licGrid"></div>
   </div>
 </section>
@@ -345,19 +332,21 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <div class="top">
       <div>
-        <h2>A free signal debugger for SIMPL programs</h2>
-        <p class="lede">The 3CCS Signal Debugger is a Windows app we built for our own Crestron work. Connect to a processor or a VC-4 room, watch every signal change live, and set signals yourself when you need to test something.</p>
-        <p class="needs">Runs on 64-bit Windows 10 or 11 with nothing else to install.</p>
-        <div class="btns"><a class="btn" href="https://github.com/JTSmith8697/3ccs-website/releases/download/debugger-v0.12.3/3CCS-Signal-Debugger-0.12.3.zip">Download for Windows</a></div>
+        <h2>3CCS Signal Debugger for Crestron</h2>
+        <p class="lede">A free Windows application for viewing and testing SIMPL program signals, developed by 3CCS. Connect to a processor or a VC-4 room, view signal changes live, and set signals for testing.</p>
+        <dl class="spec">
+          <div><dt>Supported processors</dt><dd>Crestron 3-Series and 4-Series control processors, and VC-4 rooms. 2-Series processors are not supported.</dd></div>
+          <div><dt>System requirements</dt><dd>64-bit Windows 10 or 11, with nothing else to install.</dd></div>
+        </dl>
+        <div class="btns"><a class="btn" href="https://github.com/JTSmith8697/3ccs-website/releases/download/debugger-v0.12.3/3CCS-Signal-Debugger-0.12.3.zip">Download for Windows</a><a class="btn ghost" href="debugger.html">User guide</a><a class="btn ghost" href="debugger.html#changelog">Changelog</a></div>
         <p class="note">Version 0.12.3, 69 MB zip. Unzip it and run 3CCS-Signal-Debugger.exe. The app is not code-signed, so Windows may warn about an unknown publisher. Questions: <a href="mailto:info@3CCS.tech?subject=Signal%20Debugger">info@3CCS.tech</a>.</p>
       </div>
-      <div class="win" role="img" aria-label="Illustration of the Signal Debugger: a list of program signals with their values beside a live trace of changes">
-        <div class="bar">SIGNAL DEBUGGER<span>Connected</span></div>
-        <div class="body">
-          <div class="sigs"><h4>Signals</h4><div id="dbgSigs"></div></div>
-          <div class="trace"><h4>Trace</h4><div id="dbgTrace"></div></div>
-        </div>
-      </div>
+      <figure class="shot"><a href="assets/debugger/main.webp"><img loading="lazy" src="assets/debugger/main.webp" width="1600" height="953" alt="Main window of the Signal Debugger, with the signal list on the left and the live trace on the right"></a><figcaption>Main window. All debugger images show sample data.</figcaption></figure>
+    </div>
+    <div class="shots" style="margin-top:clamp(36px,5vw,56px)">
+      <figure class="shot"><a href="assets/debugger/tests.webp"><img loading="lazy" src="assets/debugger/tests.webp" width="1478" height="1233" alt="Signal Tests window with three passed tests and the time of each check"></a><figcaption>Automated Signal Testing</figcaption></figure>
+      <figure class="shot"><a href="assets/debugger/health.webp"><img loading="lazy" src="assets/debugger/health.webp" width="1857" height="1078" alt="Health Check report for three processors, one with an offline IP table entry"></a><figcaption>Processor Diagnostics</figcaption></figure>
+      <figure class="shot"><a href="assets/debugger/projects.webp"><img loading="lazy" src="assets/debugger/projects.webp" width="1838" height="603" alt="Projects window listing the program in each slot of three processors"></a><figcaption>Project Management</figcaption></figure>
     </div>
     <div class="grid" id="dbgGrid"></div>
     <p class="legal">Provided as is, with no warranty. Setting signals changes the connected system immediately. Not affiliated with or endorsed by Crestron Electronics, Inc. Crestron and SIMPL+ are trademarks or registered trademarks of Crestron Electronics, Inc.</p>
@@ -367,8 +356,7 @@ footer img{height:44px;width:auto}
 <section class="band" id="process">
   <div class="wrap">
     <div class="head">
-      <h2>How a project runs</h2>
-      <p>One point of contact from the first site survey to the last punch-list item.</p>
+      <h2>Project Workflow</h2>
     </div>
     <div class="steps" id="steps"></div>
   </div>
@@ -377,8 +365,7 @@ footer img{height:44px;width:auto}
 <section class="ind band" id="industries">
   <div class="wrap">
     <div>
-      <h2>Rooms people actually like using</h2>
-      <p>Whether it is a new build, a refresh of aging gear or a standard rolled out across dozens of rooms, we work around your schedule and your occupants.</p>
+      <h2>Industries We Serve</h2>
     </div>
     <div>
       <div class="tags" id="tags"></div>
@@ -389,9 +376,9 @@ footer img{height:44px;width:auto}
 <section class="about band" id="about">
   <div class="wrap">
     <div>
-      <h2>About 3C Control Systems</h2>
-      <p>3CCS is a new AV control company backed by more than 10 years of experience in the AV industry. That time in the field, from classrooms and conference rooms to auditoriums and event spaces, shapes how every system is built and supported.</p>
-      <p>We write code we would want to inherit: structured, commented and tested before it ever reaches a live room.</p>
+      <h2>About 3CCS</h2>
+      <p>3CCS is an independent AV programming company backed by more than 10 years of AV industry experience. Programming is carried out by a Crestron Certified Programmer with a background in both software development and field engineering, including large-scale AV installations.</p>
+      <p>Programs are structured, commented and documented so that they can be maintained after the project is complete.</p>
     </div>
     <div class="vals" id="vals"></div>
   </div>
@@ -400,11 +387,11 @@ footer img{height:44px;width:auto}
 <section class="contact band" id="contact">
   <div class="wrap">
     <div>
-      <h2>Let's talk about your system</h2>
-      <p style="color:var(--mute);margin-top:16px">Send a few details and we will get back to you within one business day.</p>
+      <h2>Contact 3CCS</h2>
+      <p style="color:var(--mute);margin-top:16px">Send the project details below. 3CCS replies within one business day.</p>
       <dl>
         <div><dt>Email</dt><dd><a href="mailto:info@3CCS.tech">info@3CCS.tech</a></dd></div>
-        <div><dt>Service area</dt><dd>Nationwide across the United States</dd></div>
+        <div><dt>Service area</dt><dd>Nationwide, United States</dd></div>
       </dl>
     </div>
     <form id="form" novalidate>
@@ -412,18 +399,23 @@ footer img{height:44px;width:auto}
       <label>Company<input id="f-co" name="company" autocomplete="organization"></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
       <label>Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-      <label class="full">What do you need?
+      <label class="full">Service required
         <select id="f-type" name="type">
-          <option>New room or system programming</option>
-          <option>Prebuilt Crestron program license</option>
-          <option>Signal Debugger question</option>
+          <option>Control system programming</option>
+          <option>DSP programming</option>
+          <option>System commissioning</option>
+          <option>Touch panel interface design</option>
+          <option>Third-party integration or custom module</option>
+          <option>Crestron control software license</option>
           <option>Upgrade or platform migration</option>
-          <option>Touch panel UI work</option>
           <option>Troubleshooting or support</option>
-          <option>Something else</option>
+          <option>Signal Debugger question</option>
+          <option>Other</option>
         </select>
       </label>
-      <label class="full">Project details<textarea id="f-msg" name="message" placeholder="Room count, control platform, timeline..."></textarea></label>
+      <label>Project location<input id="f-loc" name="location" autocomplete="off" placeholder="City and state"></label>
+      <label>Project timeline (optional)<input id="f-time" name="timeline" autocomplete="off" placeholder="Target completion date"></label>
+      <label class="full">Project details<textarea id="f-msg" name="message" placeholder="Number of rooms, control platform, equipment"></textarea></label>
       <div class="full"><button class="btn" type="submit">Send request</button></div>
       <p id="sent" role="status"></p>
     </form>
@@ -434,7 +426,7 @@ footer img{height:44px;width:auto}
   <div class="wrap">
     <img src="logo.webp" alt="3CCS">
     <span>© 2026 3C Control Systems, LLC</span>
-    <span><a href="#services">Services</a> · <a href="#license">Crestron license</a> · <a href="#debugger">Debugger</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></span>
+    <span><a href="#services">Services</a> · <a href="#license">Crestron software</a> · <a href="#debugger">Debugger</a> · <a href="#about">About</a> · <a href="#contact">Contact</a></span>
   </div>
 </footer>
 
@@ -446,69 +438,66 @@ footer img{height:44px;width:auto}
     dsp:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 22h4l4-10 6 20 6-16 4 6h8"/></svg>',
     plan:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="6" width="34" height="32" rx="2"/><rect x="10" y="12" width="8" height="6"/><rect x="26" y="12" width="8" height="6"/><rect x="18" y="26" width="8" height="6"/><path d="M14 18v4h16v-4M22 22v4"/></svg>',
     field:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M27 6a9 9 0 0 0-8 12L6 31a3.5 3.5 0 0 0 5 5l13-13a9 9 0 0 0 12-8l-6 2-4-4z"/></svg>',
-    life:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="22" cy="22" r="16"/><path d="M22 12v10l7 5"/></svg>'
+    link:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="15" width="13" height="14" rx="2"/><rect x="27" y="15" width="13" height="14" rx="2"/><path d="M17 22h10M10 15V8h24v7"/></svg>',
+    check:'<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="7" width="28" height="31" rx="2"/><path d="M16 7V4h12v3M15 23l5 5 10-11"/></svg>'
   };
   const svc=[
-    ['code','Control system programming','Room and campus control code for processors, switchers and conferencing gear, structured so it is easy to service and scale.',['Crestron','Extron','AMX','Q-SYS']],
-    ['tp','Touch panel UI design','Clean, branded interfaces anyone can walk up to and use, from one-button room start to multi-zone divisible spaces.',['Touch panels','Mobile control','Scheduling panels']],
-    ['dsp','DSP and audio','Mic, speaker and echo-cancellation setup so far-end callers hear every seat, tuned to the room.',['Q-SYS Designer','Biamp Tesira','BSS Soundweb London','BSS Omni (AVX Suite)','Shure / Sennheiser mics']],
-    ['plan','System design and documentation','Signal flow drawings, control logic specs and room standards your installers and help desk can work from.',['Signal flow','Room standards','As-builts']],
-    ['life','Support and upgrades','Service calls, remote monitoring and migrations off end-of-life hardware, planned around your calendar.',['Remote support','Monitoring','Platform migrations']]
+    ['code','Control System Programming','Custom AV control system programming for processors, switchers and conferencing equipment.',['Crestron','AMX','Extron','Q-SYS']],
+    ['tp','Touch Panel Interface Design','Intuitive touch panel interfaces designed around customer requirements.',['Touch panels','Mobile control','Scheduling panels']],
+    ['dsp','DSP Programming & Configuration','Microphone, loudspeaker, routing, level and echo cancellation configuration for conferencing and sound reinforcement.',['Q-SYS Designer','Biamp Tesira','BSS Soundweb London','BSS Omni (AVX Suite)','Shure and Sennheiser microphones']],
+    ['link','Third-Party Integration & Custom Modules','Integration of third-party devices, including development of custom control modules where no suitable module exists.',['RS-232','TCP/IP','Web APIs']],
+    ['check','System Commissioning','Program loading, device configuration and functional testing of the complete system with the installed equipment.',['Onsite','Remote']],
+    ['plan','System Design & Documentation','Signal flow drawings, control specifications and room standards for installers and support staff.',['Signal flow','Room standards','As-builts']],
+    ['field','Service, Troubleshooting & Upgrades','Remote and onsite programming support, fault diagnosis, program changes and migration from discontinued hardware.',['Remote support','Onsite support','Monitoring','Platform migrations']]
   ];
   document.getElementById('svcGrid').innerHTML=svc.map(([i,t,d,tags])=>`<div class="card">${icons[i]}<h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
   const lic=[
-    ['Video switching','Crestron DM switchers up to 32 by 32, DM and HD-MD presentation switchers, or a DM NVX network with up to 32 endpoints.',['DM','HD-MD','DM NVX']],
-    ['Displays and projectors','Power and input over CEC, RS-232 or IP, with power feedback, warming and cooling shown on the panel, and screen and lift relays for projectors.',['LG','Samsung','Sony','Sharp','Epson','Panasonic','Christie','Custom commands']],
-    ['Audio and DSP','Source and speech volume, mutes and level controls, plus audio-only calls on the DSP dialer.',['Q-SYS','Biamp Tesira','BSS Soundweb London']],
-    ['Video conferencing','A Conference page with keypad, call, share, mic mute and up to 16 speed dials. One mic mute stays in sync across the panel, codec, DSP and ceiling mics.',['Cisco RoomOS','Zoom Rooms','Microsoft Teams Rooms','Shure MXA','Sennheiser']],
+    ['Video Switching','Crestron DM switchers up to 32 by 32, DM and HD-MD presentation switchers, or a DM NVX network with up to 32 endpoints.',['DM','HD-MD','DM NVX']],
+    ['Displays & Projectors','Power and input over CEC, RS-232 or IP, with power feedback, warming and cooling shown on the panel, and screen and lift relays for projectors.',['LG','Samsung','Sony','Sharp','Epson','Panasonic','Christie','Custom commands']],
+    ['Audio & DSP','Source and speech volume, mutes and level controls, plus audio-only calls on the DSP dialer.',['Q-SYS','Biamp Tesira','BSS Soundweb London']],
+    ['Video Conferencing','A Conference page with keypad, call, share, mic mute and up to 16 speed dials. Microphone mute is synchronized across the panel, codec, DSP and ceiling microphones.',['Cisco RoomOS','Zoom Rooms','Microsoft Teams Rooms','Shure MXA','Sennheiser']],
     ['Cameras','Up to 8 PTZ cameras with pan, tilt, zoom, presets and a live preview on the panel.',['VISCA IP and RS-232','Panasonic AW','Crestron 1 Beyond']],
-    ['Lighting, shades and climate','Lighting and shade scenes, optionally run when the room turns on or shuts down, and a Climate page for the room thermostat.',['Lutron','TCP, UDP, RS-232','Relays','Horizon thermostat']],
-    ['Room extras','Wireless presentation details on the source tile, the room calendar\'s now and next on the panel, and an optional PIN lock.',['AirMedia','Microsoft 365 calendar','iCal','PIN lock']],
-    ['Meeting flow','Room modes, source presets, auto-switching, warm-up, a meeting-end warning with an Extend button and on-screen remotes for source devices.',['Room modes','Source presets','Extend','Device remotes']],
-    ['Divisible and overflow rooms','Combine any grouping of rooms, by hand or from partition sensors, and send a presentation to overflow spaces. Combined NVX rooms tune straight to the chosen stream.',['Room combine','Partition sensors','Overflow']],
-    ['Safety and privacy','A fire alarm input that mutes the room and shows a message on the panels, a privacy button that holds mics muted and parks cameras, volume limits and network power outlets that follow the room.',['Fire alarm','Privacy','Volume limits','Network power']],
-    ['Monitoring and alerts','Live status of every device, automatic recovery when one drops, room usage with booked against used, and offline alerts by Teams, Slack or email.',['Device status','Recovery','Usage reports','Alerts']],
-    ['Touch panels and integrations','Up to 6 panels per room, from the TSW-560 to the latest 80 series, with translatable panel text and a help QR code, plus an HTTPS control API for schedulers, button panels or a Teams Room\'s room controls.',['TSW and TS panels','Fusion','XiO Cloud','Control API']]
+    ['Lighting, Shades & Climate','Lighting and shade scenes, optionally run when the room turns on or shuts down, and a Climate page for the room thermostat.',['Lutron','TCP, UDP, RS-232','Relays','Horizon thermostat']],
+    ['Additional Room Features','Wireless presentation details on the source tile, current and next calendar bookings on the panel, and an optional PIN lock.',['AirMedia','Microsoft 365 calendar','iCal','PIN lock']],
+    ['Room Automation','Room modes, source presets, auto-switching, warm-up, a meeting-end warning with an Extend button, and on-screen remote controls for source devices.',['Room modes','Source presets','Extend','Device remotes']],
+    ['Divisible & Overflow Rooms','Combine any grouping of rooms, by hand or from partition sensors, and send a presentation to overflow spaces. Combined NVX rooms switch directly to the selected stream.',['Room combine','Partition sensors','Overflow']],
+    ['Safety & Privacy','A fire alarm input that mutes the room and shows a message on the panels, a privacy button that keeps microphones muted and moves cameras to a preset, volume limits and network power outlets that follow the room.',['Fire alarm','Privacy','Volume limits','Network power']],
+    ['Monitoring & Alerts','Live device status, automatic recovery of dropped connections, booked and actual room usage, and offline alerts by Teams, Slack or email.',['Device status','Recovery','Usage reports','Alerts']],
+    ['Touch Panels & Integrations','Up to 6 panels per room, from the TSW-560 to the latest 80 series, with translatable panel text and a help QR code, plus an HTTPS control API for schedulers, button panels or a Teams Room\'s room controls.',['TSW and TS panels','Fusion','XiO Cloud','Control API']]
   ];
   document.getElementById('licGrid').innerHTML=lic.map(([t,d,tags])=>`<div class="card"><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-  const mrows=[['Room name','Conference room A'],['Video transport','DM NVX · 4 encoders, 2 decoders'],['Displays','Front TV · Samsung · CEC'],['DSP','Biamp Tesira · SSH'],['Conferencing','Zoom Room · 16 contacts'],['Lighting','Lutron · 4 scenes'],['Panels','TSW-1070 · table, TSW-770 · door']];
-  document.getElementById('mrows').innerHTML=mrows.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
   const stats=[['32 × 32','DM switching or 32 NVX endpoints'],['8','PTZ cameras per room'],['6','touch panels per room']];
   document.getElementById('stats').innerHTML=stats.map(([k,v])=>`<div><b>${k}</b><span>${v}</span></div>`).join('');
 
   const dbg=[
-    ['Live signals','Current values load when you connect, then every change appears in the trace as it happens. Filter by name and keep several programs open in tabs.'],
-    ['Changes stay locked','Nothing can be set until you tick Allow changes, and it locks again after any disconnect.'],
-    ['Signal tests','Write simple steps that press, set and check signals, then save a pass or fail report.'],
-    ['Processor tools','A console with saved commands and macros, file transfer and program loading, for processors connected over SSH.'],
-    ['Health check','One report covering firmware, uptime, error logs and offline IP table entries for the processors on a job.'],
-    ['Job files','Share a project with a colleague in one file. Any saved logins in it are encrypted with a password you choose.']
+    ['Live Signals','Current values load when you connect, then every change appears in the trace as it happens. Filter by name and keep several programs open in tabs.'],
+    ['Read-Only Mode','Signals are read-only when you connect. No signal can be set until you tick Allow changes, and it locks again after any disconnect.'],
+    ['Automated Signal Testing','Write simple steps that press, set and check signals, then save a pass or fail report.'],
+    ['Processor Tools','A console with saved commands and macros, file transfer and program loading, for processors connected over SSH.'],
+    ['Processor Diagnostics','One report covering firmware, uptime, error logs and offline IP table entries for the processors on a job.'],
+    ['Project Management','Group the processors and rooms on a job, see what is loaded in each slot, and share the project in one file. Any saved logins in it are encrypted with a password you choose.']
   ];
   document.getElementById('dbgGrid').innerHTML=dbg.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
-  const dbgSigs=[['Room_Power_On','1'],['Display_Input','2'],['Program_Volume','50%'],['Mic_Mute','0'],['Source_Name','Laptop']];
-  document.getElementById('dbgSigs').innerHTML=dbgSigs.map(([n,v])=>`<div class="row"><b>${n}</b><span>${v}</span></div>`).join('');
-  const dbgTrace=[['09:14:02.118','Mic_Mute','0',1],['09:14:05.402','Room_Power_On','1'],['09:14:05.460','Display_Input','2'],['09:14:05.518','Source_Name','Laptop'],['09:14:09.731','Program_Volume','50%']];
-  document.getElementById('dbgTrace').innerHTML=dbgTrace.map(([t,n,v,o])=>`<div class="row${o?' old':''}"><span class="t">${t}</span><span>${n}</span><span>${v}</span></div>`).join('');
-
   const steps=[
-    ['Assess','Site survey, drawings review and a clear scope.'],
-    ['Design','Control spec, signal flow and touch panel mockups you approve.'],
-    ['Build','Code and UI built and tested on the bench before site.'],
-    ['Deliver','Tested program, panel files and documentation handed to your team.'],
-    ['Support','As-built docs, code backups and a team that picks up the phone.']
+    ['Scope & Design Review','Drawings, equipment and control requirements are reviewed and confirmed.'],
+    ['Software Development','The control program and touch panel interfaces are developed and submitted for review.'],
+    ['Bench Testing','Software is tested before it is deployed to the site.'],
+    ['Deployment & Commissioning','The program is loaded and each function is verified with the installed equipment.'],
+    ['Documentation & Closeout','As-built documentation and program backups are delivered.'],
+    ['Ongoing Support','Remote and onsite support for faults, changes and upgrades.']
   ];
   document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><div class="bar"></div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
-  const tags=['Corporate meeting rooms','Boardrooms','Higher education','K-12 classrooms','Houses of worship','Hospitality and venues'];
+  const tags=['Corporate','Higher education','K-12 education','Healthcare','Sports and entertainment venues','Auditoriums and performing arts','Hospitality','Houses of worship'];
   document.getElementById('tags').innerHTML=tags.map(t=>`<span>${t}</span>`).join('');
 
   const vals=[
-    ['10+ years','In the AV industry, programming and supporting real rooms.'],
-    ['Clean code','Structured, commented logic your team can maintain.'],
-    ['Clear communication','Weekly updates and no surprises on scope or cost.'],
-    ['Complete documentation','As-builts, signal flow and code backups delivered with every job.']
+    ['10+ Years','AV industry experience.'],
+    ['Crestron Certified Programmer','Crestron control programming and touch panel interfaces.'],
+    ['Programming & Field Engineering','Experience in both developing control software and commissioning it onsite.'],
+    ['Independently Developed Software','Configurable Crestron control software and the 3CCS Signal Debugger.']
   ];
   document.getElementById('vals').innerHTML=vals.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
 
@@ -526,11 +515,11 @@ footer img{height:44px;width:auto}
       try{
         const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:new FormData(form)});
         if(!r.ok)throw 0;
-        form.reset();say('Thanks. Your request was sent and we will reply within one business day.');
+        form.reset();say('Thanks. Your request was sent. 3CCS will reply within one business day.');
       }catch(_){say('Sorry, that did not go through. Please email '+TO+' directly.')}
       return;
     }
-    const body=`Name: ${d.name}\nCompany: ${d.company||''}\nEmail: ${d.email}\nPhone: ${d.phone||''}\nNeed: ${d.type}\n\n${d.message||''}`;
+    const body=`Name: ${d.name}\nCompany: ${d.company||''}\nEmail: ${d.email}\nPhone: ${d.phone||''}\nService: ${d.type}\nLocation: ${d.location||''}\nTimeline: ${d.timeline||''}\n\n${d.message||''}`;
     location.href='mailto:'+TO+'?subject='+encodeURIComponent('Project request: '+d.type)+'&body='+encodeURIComponent(body);
     say('Your email app should open with the details filled in. If it does not, email '+TO+' directly.');
   });

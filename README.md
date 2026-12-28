@@ -1,6 +1,6 @@
 # 3CCS website
 
-Company website for 3C Control Systems, LLC (AV control systems). A single static page: `index.html` plus `logo.webp` and `favicon.png`.
+Company website for 3C Control Systems, LLC (AV control systems). Static pages: `index.html`, and `debugger.html` for the Signal Debugger user guide and changelog. Screenshots are in `assets/`. When a new debugger version is released, update the version and download link in `index.html` and the changelog in `debugger.html`.
 
 ## Hosting
 
